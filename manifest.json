@@ -1,0 +1,15 @@
+{
+  "name": "Cây thuốc Việt Nam - AI on-device",
+  "short_name": "Cây thuốc VN",
+  "description": "Nhận diện 31 loại cây thuốc Việt Nam kèm Grad-CAM, chạy hoàn toàn trên thiết bị.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1716",
+  "theme_color": "#0f6e6e",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

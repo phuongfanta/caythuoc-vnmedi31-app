@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f6e6e" />
+<meta name="description" content="Nhận diện cây thuốc Việt Nam trên điện thoại kèm Grad-CAM, chạy hoàn toàn trên thiết bị." />
+<title>Cây thuốc VN · AI on-device</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" class="logo" />
+        <div>
+          <h1>Cây thuốc Việt Nam</h1>
+          <p class="subtitle">LHAN (EdgeNeXt + Attention) · chạy ngay trên máy · Grad-CAM</p>
+        </div>
+      </div>
+      <span id="status-pill" class="status-pill">Đang tải model…</span>
+    </header>
+
+    <main>
+      <section id="capture-section" class="card">
+        <div id="drop-zone" class="drop-zone">
+          <p class="drop-hint">Chụp ảnh hoặc chọn ảnh lá / cây để nhận diện (31 loại cây thuốc)</p>
+          <div class="capture-buttons">
+            <button id="btn-camera" class="btn btn-primary" type="button">
+              <span class="btn-icon">📷</span> Chụp ảnh
+            </button>
+            <button id="btn-gallery" class="btn btn-secondary" type="button">
+              <span class="btn-icon">🖼️</span> Chọn ảnh có sẵn
+            </button>
+          </div>
+          <input id="input-camera" type="file" accept="image/*" capture="environment" hidden />
+          <input id="input-gallery" type="file" accept="image/*" hidden />
+        </div>
+      </section>
+
+      <section id="result-section" class="card result hidden">
+        <div class="result-header">
+          <h2 id="pred-label">—</h2>
+          <span id="pred-conf" class="conf-badge">—</span>
+        </div>
+
+        <h3 class="block-title">Top-5 dự đoán</h3>
+        <div id="top5-bars" class="prob-bars"></div>
+
+        <h3 class="block-title">Grad-CAM (tổng hợp)</h3>
+        <div class="images-row">
+          <figure>
+            <canvas id="canvas-original" width="224" height="224"></canvas>
+            <figcaption>Ảnh gốc</figcaption>
+          </figure>
+          <figure>
+            <canvas id="canvas-heatmap" width="224" height="224"></canvas>
+            <figcaption>Grad-CAM</figcaption>
+          </figure>
+          <figure>
+            <canvas id="canvas-overlay" width="224" height="224"></canvas>
+            <figcaption>Overlay</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="block-title">Chi tiết 2 nhánh đặc trưng</h3>
+        <p class="hint-text">Model kết hợp đặc trưng <b>cục bộ</b> (kết cấu lá/gân, Stage3) và <b>toàn cục</b> (hình dạng tổng thể, Stage4 + Attention). Grad-CAM tổng hợp ở trên là trung bình của 2 nhánh này.</p>
+        <div class="images-row">
+          <figure>
+            <canvas id="canvas-local" width="224" height="224"></canvas>
+            <figcaption>Cục bộ (lá/gân)</figcaption>
+          </figure>
+          <figure>
+            <canvas id="canvas-global" width="224" height="224"></canvas>
+            <figcaption>Toàn cục (hình dạng)</figcaption>
+          </figure>
+        </div>
+
+        <p id="timing" class="timing"></p>
+
+        <div class="result-actions">
+          <button id="btn-save" class="btn btn-secondary" type="button">💾 Lưu kết quả</button>
+          <button id="btn-again" class="btn btn-primary" type="button">🔄 Ảnh khác</button>
+        </div>
+      </section>
+
+      <section id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Đang phân tích…</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Model chạy hoàn toàn trên thiết bị (on-device, ONNX Runtime Web) · không gửi ảnh lên server</p>
+    </footer>
+  </div>
+
+  <canvas id="work-canvas" width="224" height="224" hidden></canvas>
+
+  <script src="lib/ort.wasm.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

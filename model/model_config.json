@@ -1,0 +1,119 @@
+{
+ "class_names": [
+  "KHOAI LANG_Ipomoea batatas L",
+  "MƯỚP TÂY_Abelmoschus esculentus (L.) Moench",
+  "RAU MUỐNG_Ipomoea aquatica Forsk",
+  "RAU ĐAY_Corchorus capsularis L",
+  "cai_xanh_Brassica_juncea",
+  "cay bu ngot",
+  "cay buoi",
+  "cay co xuot",
+  "cay dai (su)",
+  "cay dinh lang",
+  "cay du du",
+  "cay gung",
+  "cay hanh",
+  "cay khe",
+  "cay khoai lang",
+  "cay la lop",
+  "cay man tuoi",
+  "cay me",
+  "cay muoi gio",
+  "cay nhau",
+  "cay oi",
+  "cay ot",
+  "cay rao tan",
+  "cay sa",
+  "cay sa ke",
+  "cay sam dat",
+  "cay voi voi",
+  "cây_mướp_Luffa cylindrica (L.) Roem",
+  "huyet du",
+  "nghệ_Curcuma longa L",
+  "rau dền cơm_Amaranthus viridis"
+ ],
+ "image_size": 224,
+ "crop_pct": 0.875,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "local_dim": 88,
+ "global_dim": 168,
+ "fusion_dim": 256,
+ "layer_norm_eps": 1e-05,
+ "gate_hidden": 64,
+ "tensor_map": {
+  "gate_0_weight": {
+   "offset": 0,
+   "shape": [
+    64,
+    256
+   ]
+  },
+  "gate_0_bias": {
+   "offset": 65536,
+   "shape": [
+    64
+   ]
+  },
+  "gate_2_weight": {
+   "offset": 65792,
+   "shape": [
+    256,
+    64
+   ]
+  },
+  "gate_2_bias": {
+   "offset": 131328,
+   "shape": [
+    256
+   ]
+  },
+  "proj_0_weight": {
+   "offset": 132352,
+   "shape": [
+    256,
+    256
+   ]
+  },
+  "proj_0_bias": {
+   "offset": 394496,
+   "shape": [
+    256
+   ]
+  },
+  "proj_2_weight": {
+   "offset": 395520,
+   "shape": [
+    256
+   ]
+  },
+  "proj_2_bias": {
+   "offset": 396544,
+   "shape": [
+    256
+   ]
+  },
+  "head_weight": {
+   "offset": 397568,
+   "shape": [
+    31,
+    256
+   ]
+  },
+  "head_bias": {
+   "offset": 429312,
+   "shape": [
+    31
+   ]
+  }
+ },
+ "weights_bin": "head_weights.bin"
+}

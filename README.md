@@ -16,8 +16,21 @@ thiết bị (ONNX Runtime Web, không gửi ảnh lên server), có Grad-CAM v�
 
 Hai nhánh được Global-Average-Pool, ghép lại (256-d), đi qua một cổng
 gated-SE rồi một lớp chiếu (Linear → GELU → LayerNorm) trước khi vào lớp
-phân loại cuối (Linear, 31 lớp). Tham số: ~1.95M. Độ chính xác trên tập test
-(từ `eval_test_results.csv` gốc): **top-1 = 99.2%, top-5 = 100%**.
+phân loại cuối (Linear, 31 lớp). Tham số: ~1.95M.
+
+**Phiên bản model đang dùng: v2 (huấn luyện lại)**. Model v1 ban đầu (từ
+`eval_test_results.csv` gốc) cho top-1 = 99.2%, top-5 = 100% trên tập test,
+nhưng người dùng phản ánh kết quả không chính xác trên ảnh thực tế, và tập
+`val` gốc bị thiếu dữ liệu (chỉ 3/31 lớp). Đã huấn luyện lại từ đầu
+(`retrain/train.py`): tách val mới 15% từ `train` (stratified theo lớp,
+seed=42, giữ nguyên `test` để so sánh công bằng), cùng công thức augmentation/
+optimizer/lịch LR như cấu hình gốc, 60 epoch trên CPU. Kết quả trên **test
+set gốc, không đổi**: **top-1 = 99.19%, top-5 = 99.73%** — gần như y hệt
+model v1 (top-1 trùng khớp, top-5 kém 1 ảnh trong tổng 372 ảnh). Nếu vấn đề
+người dùng gặp là trên ảnh thực tế ngoài tập test, nguyên nhân nhiều khả
+năng là do phân phối ảnh train/test khác ảnh chụp thực tế, chứ không phải do
+quy trình huấn luyện — cần thêm dữ liệu đa dạng điều kiện chụp (ánh sáng,
+nền, góc) để cải thiện thêm.
 
 ## Vì sao không dùng CAM cổ điển như app chó/mèo
 

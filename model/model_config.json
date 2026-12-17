@@ -1,119 +1,119 @@
 {
- "class_names": [
-  "KHOAI LANG_Ipomoea batatas L",
-  "MƯỚP TÂY_Abelmoschus esculentus (L.) Moench",
-  "RAU MUỐNG_Ipomoea aquatica Forsk",
-  "RAU ĐAY_Corchorus capsularis L",
-  "cai_xanh_Brassica_juncea",
-  "cay bu ngot",
-  "cay buoi",
-  "cay co xuot",
-  "cay dai (su)",
-  "cay dinh lang",
-  "cay du du",
-  "cay gung",
-  "cay hanh",
-  "cay khe",
-  "cay khoai lang",
-  "cay la lop",
-  "cay man tuoi",
-  "cay me",
-  "cay muoi gio",
-  "cay nhau",
-  "cay oi",
-  "cay ot",
-  "cay rao tan",
-  "cay sa",
-  "cay sa ke",
-  "cay sam dat",
-  "cay voi voi",
-  "cây_mướp_Luffa cylindrica (L.) Roem",
-  "huyet du",
-  "nghệ_Curcuma longa L",
-  "rau dền cơm_Amaranthus viridis"
- ],
- "image_size": 224,
- "crop_pct": 0.875,
- "mean": [
-  0.485,
-  0.456,
-  0.406
- ],
- "std": [
-  0.229,
-  0.224,
-  0.225
- ],
- "local_dim": 88,
- "global_dim": 168,
- "fusion_dim": 256,
- "layer_norm_eps": 1e-05,
- "gate_hidden": 64,
- "tensor_map": {
-  "gate_0_weight": {
-   "offset": 0,
-   "shape": [
-    64,
-    256
-   ]
+  "class_names": [
+    "Ipomoea batatas L. - Khoai lang",
+    "Abelmoschus esculentus (L.) Moench - Mướp tây (Đậu bắp)",
+    "Ipomoea aquatica Forsk. - Rau muống",
+    "Corchorus capsularis L. - Rau đay",
+    "Brassica juncea (L.) Czern. et Coss. - Cải xanh (Cải canh)",
+    "Sauropus androgynus (L.) Merr. - Rau ngót (Bù ngót)",
+    "Citrus grandis (L.) Osbeck - Bưởi",
+    "Achyranthes bidentata Blume. - Cỏ xước (Ngưu tất)",
+    "Plumeria rubra L. var. acutifolia - Cây đại (Hoa sứ ta)",
+    "Polyscias fruticosa (L.) Harms - Đinh lăng",
+    "Carica papaya L. - Đu đủ",
+    "Zingiber officinale Rose. - Gừng",
+    "Allium fistulosum L. - Hành",
+    "Averrhoa carambola L. - Khế",
+    "Ipomoea batatas L. - Khoai lang",
+    "Piper sarmentosum Roxb. - Lá lốt",
+    "Eupatorium fortunei Turcz. - Mần tưới",
+    "Tamarindus indica L. - Me",
+    "cay muoi gio (chua xac dinh)",
+    "Morinda citrifolia L. - Nhàu",
+    "Psidium guajava L. - Ổi",
+    "Capsicum annuum L. - Ớt",
+    "Coleus amboinicus Lour. - Húng chanh (Rau tần)",
+    "Cymbopogon citratus (DC.) Stapf - Sả",
+    "Artocarpus altilis (Park.) Fosberg - Sa kê",
+    "Talinum paniculatum (Jacq.) Gaertn. - Sâm đất (Thổ cao ly sâm)",
+    "Heliotropium indicum L. - Vòi voi",
+    "Luffa cylindrica (L.) Roem. - Mướp",
+    "Cordyline terminalis (L.) Kunth - Huyết dụ",
+    "Curcuma longa L. - Nghệ",
+    "Amaranthus viridis L. - Rau dền cơm"
+  ],
+  "image_size": 224,
+  "crop_pct": 0.875,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "local_dim": 88,
+  "global_dim": 168,
+  "fusion_dim": 256,
+  "layer_norm_eps": 1e-05,
+  "gate_hidden": 64,
+  "tensor_map": {
+    "gate_0_weight": {
+      "offset": 0,
+      "shape": [
+        64,
+        256
+      ]
+    },
+    "gate_0_bias": {
+      "offset": 65536,
+      "shape": [
+        64
+      ]
+    },
+    "gate_2_weight": {
+      "offset": 65792,
+      "shape": [
+        256,
+        64
+      ]
+    },
+    "gate_2_bias": {
+      "offset": 131328,
+      "shape": [
+        256
+      ]
+    },
+    "proj_0_weight": {
+      "offset": 132352,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "proj_0_bias": {
+      "offset": 394496,
+      "shape": [
+        256
+      ]
+    },
+    "proj_2_weight": {
+      "offset": 395520,
+      "shape": [
+        256
+      ]
+    },
+    "proj_2_bias": {
+      "offset": 396544,
+      "shape": [
+        256
+      ]
+    },
+    "head_weight": {
+      "offset": 397568,
+      "shape": [
+        31,
+        256
+      ]
+    },
+    "head_bias": {
+      "offset": 429312,
+      "shape": [
+        31
+      ]
+    }
   },
-  "gate_0_bias": {
-   "offset": 65536,
-   "shape": [
-    64
-   ]
-  },
-  "gate_2_weight": {
-   "offset": 65792,
-   "shape": [
-    256,
-    64
-   ]
-  },
-  "gate_2_bias": {
-   "offset": 131328,
-   "shape": [
-    256
-   ]
-  },
-  "proj_0_weight": {
-   "offset": 132352,
-   "shape": [
-    256,
-    256
-   ]
-  },
-  "proj_0_bias": {
-   "offset": 394496,
-   "shape": [
-    256
-   ]
-  },
-  "proj_2_weight": {
-   "offset": 395520,
-   "shape": [
-    256
-   ]
-  },
-  "proj_2_bias": {
-   "offset": 396544,
-   "shape": [
-    256
-   ]
-  },
-  "head_weight": {
-   "offset": 397568,
-   "shape": [
-    31,
-    256
-   ]
-  },
-  "head_bias": {
-   "offset": 429312,
-   "shape": [
-    31
-   ]
-  }
- },
- "weights_bin": "head_weights.bin"
+  "weights_bin": "head_weights.bin"
 }

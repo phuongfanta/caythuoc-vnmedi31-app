@@ -149,12 +149,13 @@ main { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom
 }
 .prob-row .name {
   flex: 0 0 auto;
-  width: 112px;
+  width: 190px;
   color: var(--text);
   flex-shrink: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 0.72rem;
 }
 .prob-row.top1 .name { color: #86efac; font-weight: 700; }
 .prob-track {

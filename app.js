@@ -53,6 +53,15 @@ const I18N = {
     statusReady: "Sẵn sàng · model đã tải xong",
     statusError: "Lỗi tải model",
     dropHint: "Chụp ảnh hoặc chọn ảnh lá / cây để nhận diện (31 loại cây thuốc)",
+    guidelinesTitle: "Để nhận diện chính xác, chụp ảnh thế nào?",
+    guidelinesList: [
+      "Lấy nét rõ, không rung/mờ; đủ sáng, tránh chụp ngược sáng hoặc quá tối.",
+      "Cây/lá cần nhận diện chiếm phần lớn khung hình và nằm ở giữa ảnh.",
+      "Khung hình gần vuông: ứng dụng sẽ tự cắt phần giữa thành hình vuông, ảnh quá dài/hẹp có thể bị cắt mất phần quan trọng ở 2 bên hoặc trên dưới.",
+      "Chỉ chụp 1 loại cây trong khung hình, tránh lẫn nhiều loại cây/lá khác.",
+      "Nền đơn giản, tránh quá nhiều vật thể gây nhiễu phía sau.",
+      "Chụp ảnh trực tiếp bằng camera, không chụp lại qua màn hình hoặc ảnh in.",
+    ],
     btnCamera: "Chụp ảnh",
     btnGallery: "Chọn ảnh có sẵn",
     top5Title: "Top-5 dự đoán",
@@ -79,6 +88,15 @@ const I18N = {
     statusReady: "Ready · model loaded",
     statusError: "Failed to load model",
     dropHint: "Take or pick a photo of a leaf / plant to identify (31 species)",
+    guidelinesTitle: "For accurate results, how should I take the photo?",
+    guidelinesList: [
+      "Keep it sharp (not blurry/shaky) and well lit — avoid backlighting or very dark shots.",
+      "The leaf/plant should fill most of the frame and be centered.",
+      "Keep the frame close to square: the app center-crops it to a square, so a very wide or tall photo may cut off important parts on the sides or top/bottom.",
+      "Photograph only one plant species per frame — avoid mixing several plants/leaves.",
+      "Use a plain background; avoid clutter behind the subject.",
+      "Use a direct camera photo, not a photo of a screen or a printed picture.",
+    ],
     btnCamera: "Take photo",
     btnGallery: "Choose photo",
     top5Title: "Top-5 predictions",
@@ -119,6 +137,10 @@ function applyLang(lang) {
   });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-list]").forEach((el) => {
+    const items = t(el.getAttribute("data-i18n-list")) || [];
+    el.innerHTML = items.map((it) => `<li>${it}</li>`).join("");
   });
   langToggleBtn.textContent = t("langToggleLabel");
 
@@ -565,15 +587,18 @@ async function runPipeline(img) {
   const localUp = upscaleTo(camLocalSmall, Hlocal, Wlocal, size);
   const globalUp = upscaleTo(camGlobalSmall, Hglobal, Wglobal, size);
 
-  // CAM tong hop = trung binh 2 nhanh (sau khi upsample + chuan hoa)
+  // CAM tong hop = trung binh 2 nhanh (sau khi upsample + chuan hoa RIENG tung nhanh).
+  // KHONG chuan hoa lan 2 o day: moi nhanh da duoc chuan hoa ve [0,1] truoc do, neu
+  // chuan hoa them lan nua se "keo cang" lai diem sang nhat thanh do/cam ngay ca khi
+  // 2 nhanh khong cung dong y o cung 1 vi tri, lam vung "nong" tren overlay trong nho
+  // hon muc do tin cay thuc te cua model. Giu nguyen thang [0,1] sau khi trung binh.
   const combined = new Float32Array(size * size);
   for (let i = 0; i < size * size; i++) {
     combined[i] = 0.5 * (localUp[i * 4] / 255) + 0.5 * (globalUp[i * 4] / 255);
   }
-  const combinedNorm = normalize01(combined);
   const combinedRGBA = new Uint8ClampedArray(size * size * 4);
   for (let i = 0; i < size * size; i++) {
-    const v8 = Math.round(combinedNorm[i] * 255);
+    const v8 = Math.round(combined[i] * 255);
     combinedRGBA[i * 4] = v8;
     combinedRGBA[i * 4 + 1] = v8;
     combinedRGBA[i * 4 + 2] = v8;

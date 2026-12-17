@@ -242,6 +242,20 @@ main { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom
 
 .timing { font-size: 0.68rem; color: var(--text-dim); text-align: center; margin: 12px 0 0; }
 
+.branch-details { margin: 18px 0 8px; }
+.branch-details summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  list-style: none;
+}
+.branch-details summary::-webkit-details-marker { display: none; }
+.branch-details summary::before { content: "▸ "; display: inline-block; transition: transform 0.15s; }
+.branch-details[open] summary::before { transform: rotate(90deg); }
+.branch-details .hint-text { margin-top: 10px; }
+
 .result-actions { display: flex; gap: 10px; margin-top: 16px; }
 
 .loading-overlay {

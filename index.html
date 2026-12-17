@@ -57,6 +57,8 @@
         <h3 class="block-title" data-i18n="top5Title">Top-5 dự đoán</h3>
         <div id="top5-bars" class="prob-bars"></div>
 
+        <p id="timing" class="timing"></p>
+
         <h3 class="block-title" data-i18n="gradcamTitle">Grad-CAM (tổng hợp)</h3>
         <div class="images-row">
           <figure>
@@ -73,20 +75,20 @@
           </figure>
         </div>
 
-        <h3 class="block-title" data-i18n="branchTitle">Chi tiết 2 nhánh đặc trưng</h3>
-        <p class="hint-text" data-i18n-html="branchHint">Model kết hợp đặc trưng <b>cục bộ</b> (kết cấu lá/gân, Stage3) và <b>toàn cục</b> (hình dạng tổng thể, Stage4 + Attention). Grad-CAM tổng hợp ở trên là trung bình của 2 nhánh này.</p>
-        <div class="images-row">
-          <figure>
-            <canvas id="canvas-local" width="224" height="224"></canvas>
-            <figcaption data-i18n="captionLocal">Cục bộ (lá/gân)</figcaption>
-          </figure>
-          <figure>
-            <canvas id="canvas-global" width="224" height="224"></canvas>
-            <figcaption data-i18n="captionGlobal">Toàn cục (hình dạng)</figcaption>
-          </figure>
-        </div>
-
-        <p id="timing" class="timing"></p>
+        <details class="branch-details">
+          <summary data-i18n="branchTitle">Chi tiết 2 nhánh đặc trưng</summary>
+          <p class="hint-text" data-i18n-html="branchHint">Model kết hợp đặc trưng <b>cục bộ</b> (kết cấu lá/gân, Stage3) và <b>toàn cục</b> (hình dạng tổng thể, Stage4 + Attention). Grad-CAM tổng hợp ở trên là trung bình của 2 nhánh này.</p>
+          <div class="images-row">
+            <figure>
+              <canvas id="canvas-local" width="224" height="224"></canvas>
+              <figcaption data-i18n="captionLocal">Cục bộ (lá/gân)</figcaption>
+            </figure>
+            <figure>
+              <canvas id="canvas-global" width="224" height="224"></canvas>
+              <figcaption data-i18n="captionGlobal">Toàn cục (hình dạng)</figcaption>
+            </figure>
+          </div>
+        </details>
 
         <div class="result-actions">
           <button id="btn-save" class="btn btn-secondary" type="button">💾 <span data-i18n="btnSave">Lưu kết quả</span></button>

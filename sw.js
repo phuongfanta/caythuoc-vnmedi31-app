@@ -1,4 +1,4 @@
-const CACHE_NAME = "caythuoc-vnmedi31-v1";
+const CACHE_NAME = "caythuoc-vnmedi31-v2";
 const ASSETS = [
   "index.html",
   "styles.css",
@@ -14,6 +14,12 @@ const ASSETS = [
   "model/model_config.json",
   "model/head_weights.bin",
 ];
+// Cac file nay thuong xuyen thay doi (ten lop, UI...): luon uu tien lay ban
+// moi nhat tu mang truoc, chi dung cache khi mat mang. Rieng model/ong goi
+// thu vien (nang, it doi) van dung cache-first o duoi (nhanh + offline).
+const NETWORK_FIRST = new Set([
+  "index.html", "styles.css", "app.js", "manifest.json", "model/model_config.json",
+]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -47,6 +53,19 @@ self.addEventListener("fetch", (event) => {
   const lookupKey = isNavigation || url.pathname.endsWith("/")
     ? new Request(new URL("index.html", event.request.url), { headers: event.request.headers })
     : event.request;
+  const relPath = lookupKey.url.replace(self.registration.scope, "");
+  const networkFirst = NETWORK_FIRST.has(relPath);
+
+  if (networkFirst) {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(lookupKey, copy));
+        return resp;
+      }).catch(() => caches.match(lookupKey))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(lookupKey).then((cached) => {

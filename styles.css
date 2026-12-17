@@ -58,6 +58,21 @@ html, body {
 .status-pill.ready { background: rgba(22,163,74,0.2); color: #86efac; }
 .status-pill.error { background: rgba(220,38,38,0.2); color: #fca5a5; }
 
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lang-toggle {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lang-toggle:hover { background: rgba(255,255,255,0.08); }
+.lang-toggle:active { transform: scale(0.96); }
+
 main { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: 20px; }
 
 .card {

@@ -37,13 +37,108 @@ const btnAgain = document.getElementById("btn-again");
 const btnSave = document.getElementById("btn-save");
 const inputCamera = document.getElementById("input-camera");
 const inputGallery = document.getElementById("input-gallery");
+const langToggleBtn = document.getElementById("lang-toggle");
 
 let session = null;
 let config = null;
 let W = null; // named Float32Array views into head_weights.bin
 
-function setStatus(text, state) {
-  statusPill.textContent = text;
+// ─── i18n: chi dich chu giao dien (nut, tieu de, huong dan...), KHONG dich
+// ten cay / ten khoa hoc cua ket qua du doan (giu nguyen moi ngon ngu). ──────
+const I18N = {
+  vi: {
+    title: "Cây thuốc Việt Nam",
+    subtitle: "LHAN (EdgeNeXt + Attention) · chạy ngay trên máy · Grad-CAM",
+    statusLoading: "Đang tải model…",
+    statusReady: "Sẵn sàng · model đã tải xong",
+    statusError: "Lỗi tải model",
+    dropHint: "Chụp ảnh hoặc chọn ảnh lá / cây để nhận diện (31 loại cây thuốc)",
+    btnCamera: "Chụp ảnh",
+    btnGallery: "Chọn ảnh có sẵn",
+    top5Title: "Top-5 dự đoán",
+    gradcamTitle: "Grad-CAM (tổng hợp)",
+    captionOriginal: "Ảnh gốc",
+    captionGradcam: "Grad-CAM",
+    captionOverlay: "Overlay",
+    branchTitle: "Chi tiết 2 nhánh đặc trưng",
+    branchHint: "Model kết hợp đặc trưng <b>cục bộ</b> (kết cấu lá/gân, Stage3) và <b>toàn cục</b> (hình dạng tổng thể, Stage4 + Attention). Grad-CAM tổng hợp ở trên là trung bình của 2 nhánh này.",
+    captionLocal: "Cục bộ (lá/gân)",
+    captionGlobal: "Toàn cục (hình dạng)",
+    btnSave: "Lưu kết quả",
+    btnAgain: "Ảnh khác",
+    loadingText: "Đang phân tích…",
+    footerText: "Model chạy hoàn toàn trên thiết bị (on-device, ONNX Runtime Web) · không gửi ảnh lên server",
+    alertBadImage: "Không xử lý được ảnh này. Thử ảnh khác nhé.",
+    timing: (ms) => `Suy luận trên thiết bị: ${ms} ms`,
+    langToggleLabel: "EN",
+  },
+  en: {
+    title: "Vietnamese Medicinal Plants",
+    subtitle: "LHAN (EdgeNeXt + Attention) · runs on-device · Grad-CAM",
+    statusLoading: "Loading model…",
+    statusReady: "Ready · model loaded",
+    statusError: "Failed to load model",
+    dropHint: "Take or pick a photo of a leaf / plant to identify (31 species)",
+    btnCamera: "Take photo",
+    btnGallery: "Choose photo",
+    top5Title: "Top-5 predictions",
+    gradcamTitle: "Grad-CAM (combined)",
+    captionOriginal: "Original",
+    captionGradcam: "Grad-CAM",
+    captionOverlay: "Overlay",
+    branchTitle: "Two feature branches, in detail",
+    branchHint: "The model combines a <b>local</b> feature (leaf texture/veins, Stage3) with a <b>global</b> one (overall shape, Stage4 + Attention). The combined Grad-CAM above is the average of these two branches.",
+    captionLocal: "Local (leaf/veins)",
+    captionGlobal: "Global (shape)",
+    btnSave: "Save result",
+    btnAgain: "Another photo",
+    loadingText: "Analyzing…",
+    footerText: "Runs fully on-device (ONNX Runtime Web) · no image is sent to any server",
+    alertBadImage: "Couldn't process this image. Please try another one.",
+    timing: (ms) => `On-device inference: ${ms} ms`,
+    langToggleLabel: "VI",
+  },
+};
+
+const LANG_KEY = "caythuoc_lang";
+let currentLang = localStorage.getItem(LANG_KEY) || "vi";
+let currentStatusKey = "statusLoading";
+let lastTimingMs = null;
+
+function t(key) {
+  return I18N[currentLang][key];
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  langToggleBtn.textContent = t("langToggleLabel");
+
+  // Cac phan render dong (khong phai static text trong HTML) can duoc ve lai
+  // rieng theo ngon ngu hien tai:
+  statusPill.textContent = t(currentStatusKey);
+  if (lastTimingMs !== null) {
+    timingEl.textContent = t("timing")(lastTimingMs);
+  }
+}
+
+langToggleBtn.addEventListener("click", () => {
+  applyLang(currentLang === "vi" ? "en" : "vi");
+});
+
+applyLang(currentLang);
+
+function setStatus(key, state) {
+  currentStatusKey = key;
+  statusPill.textContent = t(key);
   statusPill.className = "status-pill" + (state ? " " + state : "");
 }
 
@@ -57,12 +152,12 @@ async function init() {
     ]);
     session = sess;
     W = buildWeightViews(config.tensor_map, weightsBuf);
-    setStatus("Sẵn sàng · model đã tải xong", "ready");
+    setStatus("statusReady", "ready");
     btnCamera.disabled = false;
     btnGallery.disabled = false;
   } catch (err) {
     console.error(err);
-    setStatus("Lỗi tải model", "error");
+    setStatus("statusError", "error");
   }
 }
 
@@ -98,7 +193,7 @@ async function handleFile(file) {
     resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
     console.error(err);
-    alert("Không xử lý được ảnh này. Thử ảnh khác nhé.");
+    alert(t("alertBadImage"));
   } finally {
     loadingOverlay.classList.add("hidden");
   }
@@ -519,7 +614,8 @@ async function runPipeline(img) {
   });
 
   const t1 = performance.now();
-  timingEl.textContent = `Suy luận trên thiết bị: ${(t1 - t0).toFixed(0)} ms`;
+  lastTimingMs = (t1 - t0).toFixed(0);
+  timingEl.textContent = t("timing")(lastTimingMs);
 }
 
 function saveResult() {

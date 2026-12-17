@@ -17,23 +17,26 @@
       <div class="brand">
         <img src="icons/icon-192.png" alt="" class="logo" />
         <div>
-          <h1>Cây thuốc Việt Nam</h1>
-          <p class="subtitle">LHAN (EdgeNeXt + Attention) · chạy ngay trên máy · Grad-CAM</p>
+          <h1 data-i18n="title">Cây thuốc Việt Nam</h1>
+          <p class="subtitle" data-i18n="subtitle">LHAN (EdgeNeXt + Attention) · chạy ngay trên máy · Grad-CAM</p>
         </div>
       </div>
-      <span id="status-pill" class="status-pill">Đang tải model…</span>
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" title="Switch language / Đổi ngôn ngữ">EN</button>
+        <span id="status-pill" class="status-pill" data-i18n="statusLoading">Đang tải model…</span>
+      </div>
     </header>
 
     <main>
       <section id="capture-section" class="card">
         <div id="drop-zone" class="drop-zone">
-          <p class="drop-hint">Chụp ảnh hoặc chọn ảnh lá / cây để nhận diện (31 loại cây thuốc)</p>
+          <p class="drop-hint" data-i18n="dropHint">Chụp ảnh hoặc chọn ảnh lá / cây để nhận diện (31 loại cây thuốc)</p>
           <div class="capture-buttons">
             <button id="btn-camera" class="btn btn-primary" type="button">
-              <span class="btn-icon">📷</span> Chụp ảnh
+              <span class="btn-icon">📷</span> <span data-i18n="btnCamera">Chụp ảnh</span>
             </button>
             <button id="btn-gallery" class="btn btn-secondary" type="button">
-              <span class="btn-icon">🖼️</span> Chọn ảnh có sẵn
+              <span class="btn-icon">🖼️</span> <span data-i18n="btnGallery">Chọn ảnh có sẵn</span>
             </button>
           </div>
           <input id="input-camera" type="file" accept="image/*" capture="environment" hidden />
@@ -47,54 +50,54 @@
           <span id="pred-conf" class="conf-badge">—</span>
         </div>
 
-        <h3 class="block-title">Top-5 dự đoán</h3>
+        <h3 class="block-title" data-i18n="top5Title">Top-5 dự đoán</h3>
         <div id="top5-bars" class="prob-bars"></div>
 
-        <h3 class="block-title">Grad-CAM (tổng hợp)</h3>
+        <h3 class="block-title" data-i18n="gradcamTitle">Grad-CAM (tổng hợp)</h3>
         <div class="images-row">
           <figure>
             <canvas id="canvas-original" width="224" height="224"></canvas>
-            <figcaption>Ảnh gốc</figcaption>
+            <figcaption data-i18n="captionOriginal">Ảnh gốc</figcaption>
           </figure>
           <figure>
             <canvas id="canvas-heatmap" width="224" height="224"></canvas>
-            <figcaption>Grad-CAM</figcaption>
+            <figcaption data-i18n="captionGradcam">Grad-CAM</figcaption>
           </figure>
           <figure>
             <canvas id="canvas-overlay" width="224" height="224"></canvas>
-            <figcaption>Overlay</figcaption>
+            <figcaption data-i18n="captionOverlay">Overlay</figcaption>
           </figure>
         </div>
 
-        <h3 class="block-title">Chi tiết 2 nhánh đặc trưng</h3>
-        <p class="hint-text">Model kết hợp đặc trưng <b>cục bộ</b> (kết cấu lá/gân, Stage3) và <b>toàn cục</b> (hình dạng tổng thể, Stage4 + Attention). Grad-CAM tổng hợp ở trên là trung bình của 2 nhánh này.</p>
+        <h3 class="block-title" data-i18n="branchTitle">Chi tiết 2 nhánh đặc trưng</h3>
+        <p class="hint-text" data-i18n-html="branchHint">Model kết hợp đặc trưng <b>cục bộ</b> (kết cấu lá/gân, Stage3) và <b>toàn cục</b> (hình dạng tổng thể, Stage4 + Attention). Grad-CAM tổng hợp ở trên là trung bình của 2 nhánh này.</p>
         <div class="images-row">
           <figure>
             <canvas id="canvas-local" width="224" height="224"></canvas>
-            <figcaption>Cục bộ (lá/gân)</figcaption>
+            <figcaption data-i18n="captionLocal">Cục bộ (lá/gân)</figcaption>
           </figure>
           <figure>
             <canvas id="canvas-global" width="224" height="224"></canvas>
-            <figcaption>Toàn cục (hình dạng)</figcaption>
+            <figcaption data-i18n="captionGlobal">Toàn cục (hình dạng)</figcaption>
           </figure>
         </div>
 
         <p id="timing" class="timing"></p>
 
         <div class="result-actions">
-          <button id="btn-save" class="btn btn-secondary" type="button">💾 Lưu kết quả</button>
-          <button id="btn-again" class="btn btn-primary" type="button">🔄 Ảnh khác</button>
+          <button id="btn-save" class="btn btn-secondary" type="button">💾 <span data-i18n="btnSave">Lưu kết quả</span></button>
+          <button id="btn-again" class="btn btn-primary" type="button">🔄 <span data-i18n="btnAgain">Ảnh khác</span></button>
         </div>
       </section>
 
       <section id="loading-overlay" class="loading-overlay hidden">
         <div class="spinner"></div>
-        <p>Đang phân tích…</p>
+        <p data-i18n="loadingText">Đang phân tích…</p>
       </section>
     </main>
 
     <footer>
-      <p>Model chạy hoàn toàn trên thiết bị (on-device, ONNX Runtime Web) · không gửi ảnh lên server</p>
+      <p data-i18n="footerText">Model chạy hoàn toàn trên thiết bị (on-device, ONNX Runtime Web) · không gửi ảnh lên server</p>
     </footer>
   </div>
 
